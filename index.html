@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Trainer - Entrenamiento a tu medida</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
+    <style>
+        :root {
+            /* --- COLORES FITNESS --- */
+            --color-oscuro: #121212;
+            --color-neon: #ff5e00; /* Naranja deportivo */
+            --color-texto-gris: #a0a0a0;
+        }
+
+        body { font-family: 'Oswald', 'Segoe UI', sans-serif; background-color: var(--color-oscuro); color: white; }
+        .navbar { background-color: rgba(0,0,0,0.9) !important; border-bottom: 2px solid var(--color-neon); }
+        
+        .hero-fitness { 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+            url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1200') center/cover; 
+            padding: 100px 0; text-align: center; 
+        }
+
+        .card-plan { 
+            background: #1e1e1e; border: 1px solid #333; border-radius: 15px; 
+            transition: 0.3s; color: white;
+        }
+        .card-plan:hover { border-color: var(--color-neon); transform: scale(1.03); }
+        
+        .btn-neon { 
+            background-color: var(--color-neon); color: white; font-weight: bold; 
+            border: none; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-neon:hover { background-color: #e65500; color: white; }
+
+        .form-control, .form-select {
+            background-color: #222; border: 1px solid #444; color: white;
+        }
+        .form-control:focus { background-color: #222; color: white; border-color: var(--color-neon); box-shadow: none; }
+        
+        label { color: var(--color-texto-gris); }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="material-icons me-2 text-warning">fitness_center</i>
+                <span id="nav-nombre">ELITE COACH</span>
+            </a>
+            <div class="ms-auto">
+                <a href="#contacto" class="btn btn-outline-warning btn-sm">EMPEZAR AHORA</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-fitness">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-3" id="hero-nombre">TRANSFORMA TU CUERPO</h1>
+            <p class="lead mb-4 text-uppercase" style="color: var(--color-texto-gris);">Entrenamiento Personalizado | Nutrición | Disciplina</p>
+            <a href="#contacto" class="btn btn-neon btn-lg px-5 shadow-lg">Inscribirme al Reto</a>
+        </div>
+    </header>
+
+    <section class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-uppercase">Planes de Entrenamiento</h2>
+            <div class="mx-auto" style="width: 60px; height: 4px; background: var(--color-neon);"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-plan p-4 h-100 text-center">
+                    <i class="material-icons mb-3" style="font-size: 45px; color: var(--color-neon);">bolt</i>
+                    <h4>Pérdida de Peso</h4>
+                    <p class="small text-muted">Rutinas de alta intensidad (HIIT) y plan de alimentación enfocado en quema de grasa.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-plan p-4 h-100 text-center">
+                    <i class="material-icons mb-3" style="font-size: 45px; color: var(--color-neon);">fitness_center</i>
+                    <h4>Masa Muscular</h4>
+                    <p class="small text-muted">Entrenamiento de fuerza hipertrofia y asesoría en suplementación deportiva.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-plan p-4 h-100 text-center">
+                    <i class="material-icons mb-3" style="font-size: 45px; color: var(--color-neon);">restaurant</i>
+                    <h4>Plan Nutricional</h4>
+                    <p class="small text-muted">Cálculo de macros personalizado para potenciar tus resultados en el gimnasio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-5" style="background-color: #000;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="p-5 border border-secondary rounded-4 bg-dark">
+                        <h3 class="text-center fw-bold mb-4 text-white">¿LISTO PARA EL CAMBIO?</h3>
+                        <form id="coachForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nombre Completo</label>
+                                <input type="text" id="nombre" class="form-control" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tu Objetivo Principal</label>
+                                <select id="objetivo" class="form-select">
+                                    <option value="Bajar de Peso">Bajar de Peso</option>
+                                    <option value="Ganar Músculo">Ganar Músculo</option>
+                                    <option value="Tonificación">Tonificación</option>
+                                    <option value="Preparación Física">Preparación Física</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Disponibilidad (Días/Horas)</label>
+                                <input type="text" id="horario" class="form-control" placeholder="Ej: Lunes a Viernes 6:00 PM">
+                            </div>
+                            <button type="submit" class="btn btn-neon w-100 py-3 mt-3 shadow">
+                                ENVIAR DATOS POR WHATSAPP
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-5">
+        <p class="mb-1"><strong id="footer-nombre">COACH PERSONAL</strong></p>
+        <p class="text-muted small">© 2026 No Pain No Gain | Caucasia, Ant.</p>
+    </footer>
+
+    <script>
+        const CONFIG = {
+            nombreCoach: "COACH ALEXANDER M.", // NOMBRE DEL ENTRENADOR
+            whatsapp: "573117700431"           // TU WHATSAPP
+        };
+
+        // Personalización
+        document.getElementById('nav-nombre').innerText = CONFIG.nombreCoach;
+        document.getElementById('hero-nombre').innerText = CONFIG.nombreCoach;
+        document.getElementById('footer-nombre').innerText = CONFIG.nombreCoach;
+
+        // WhatsApp Logic
+        document.getElementById('coachForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const n = document.getElementById('nombre').value;
+            const o = document.getElementById('objetivo').value;
+            const h = document.getElementById('horario').value;
+
+            const texto = `*NUEVO CLIENTE - FITNESS*%0A` +
+                          `--------------------------------%0A` +
+                          `*Nombre:* ${n}%0A` +
+                          `*Objetivo:* ${o}%0A` +
+                          `*Horario:* ${h}%0A` +
+                          `--------------------------------%0A` +
+                          `_¡Quiero empezar mi transformación!_`;
+
+            window.open(`https://wa.me/${CONFIG.whatsapp}?text=${texto}`, '_blank');
+        });
+    </script>
+</body>
+</html>
